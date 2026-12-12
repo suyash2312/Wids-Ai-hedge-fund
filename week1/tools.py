@@ -26,7 +26,20 @@ def get_ratios(ticker: str) -> dict:
     # {"ticker": ..., "pe_ratio": ..., "profit_margin_pct": ..., "debt_to_equity": ...}
     # Hint: look for keys like 'trailingPE', 'profitMargins', 'debtToEquity'.
     # Some keys can be missing, so handle that instead of crashing.
-    raise NotImplementedError("Finish get_ratios in week1/tools.py")
+    ratios = yf.Ticker(ticker).info
+    if len(ratios) == 0:
+        return {"error": "No data available"}
+    pe_ratio = ratios["trailingPE"]
+    profit_margin_pct = ratios["profitMargins"] * 100
+    debt_to_equity = ratios["debtToEquity"]
+
+    return {
+        "ticker": ticker,
+        "pe_ratio": pe_ratio,
+        "profit_margin_pct": profit_margin_pct,
+        "debt_to_equity": debt_to_equity
+    }
+    # raise NotImplementedError("Finish get_ratios in week1/tools.py")
 
 
 TOOLS = [get_price, get_ratios]
