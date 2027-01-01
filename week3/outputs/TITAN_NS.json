@@ -1,0 +1,47 @@
+{
+  "technical": {
+    "ticker": "TITAN.NS",
+    "trend": "uptrend",
+    "momentum": "weak",
+    "signal": "neutral",
+    "key_numbers": [
+      "Last Close = 4750.0",
+      "SMA(50) = 4689.91",
+      "SMA(200) = 4560.59",
+      "RSI(14) = 50.61",
+      "MACD = 16.687",
+      "MACD Signal = 20.627",
+      "Drawdown (1\u2011yr) = 8.11%"
+    ],
+    "reasoning": "The price (\u20b94,750) sits above both the 50\u2011day (\u20b94,689.9) and 200\u2011day (\u20b94,560.6) SMAs and a golden\u2011cross is present, indicating a bullish uptrend. However, the MACD (16.687) is below its signal line (20.627) and volume is only 31% of its 20\u2011day average, suggesting weakening short\u2011term momentum. RSI is neutral at 50.6, and the stock is 8.11% below its 52\u2011week high, providing modest upside cushion."
+  },
+  "sentiment": {
+    "company": "Titan Company Limited",
+    "scored_headlines": [
+      {
+        "title": "Titan Company CSO N E Sridhar to superannuate on January 1, 2027",
+        "score": -1,
+        "why": "Key executive leaving, creates short\u2011term uncertainty"
+      },
+      {
+        "title": "Titan unveils \u2018Unapologetically Iconic\u2019 campaign with Sobhita Dhulipala, celebrating the many expressions of style",
+        "score": 1,
+        "why": "New high\u2011profile campaign likely to boost sales and brand perception"
+      },
+      {
+        "title": "Top 10 Best Jewellery Brands In India In 2027",
+        "score": 1,
+        "why": "Titan listed among top brands, reinforces strong market position"
+      }
+    ],
+    "overall_score": 0.33,
+    "signal": "bullish",
+    "main_themes": [
+      "Executive departure (CSO retirement)",
+      "New marketing campaign",
+      "Strong jewellery brand ranking"
+    ],
+    "reasoning": "The retirement of the Chief Sustainability Officer introduces a modest negative element, but the launch of a high\u2011visibility 'Unapologetically Iconic' campaign and Titan's inclusion in a top\u201110 jewellery brand list provide positive brand and sales momentum. The positive items outweigh the single negative event, yielding a mildly bullish outlook."
+  },
+  "sentiment_problems": []
+}

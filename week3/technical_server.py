@@ -34,7 +34,8 @@ def fetch_prices(ticker: str, period: str = "1y", tries: int = 3):
     last_error = None
     for attempt in range(tries):
         try:
-            with contextlib.redirect_stdout(sys.stderr):  # libraries that print would break MCP
+            # libraries that print would break MCP
+            with contextlib.redirect_stdout(sys.stderr):
                 df = yf.Ticker(ticker).history(period=period, auto_adjust=True)
             if not df.empty:
                 return df
@@ -69,6 +70,34 @@ def get_technical_snapshot(ticker: str) -> dict:
 #   - get_relative_strength(ticker): stock's 3-month return minus NIFTY 50's ('^NSEI')
 #   - get_drawdown(ticker): how far the price is below its 1-year peak, in %
 # Write a clear docstring. The LLM only sees the docstring, so that's how it decides when to call it.
+@mcp.tool()
+def get_drawdown(ticker: str) -> dict:
+    """Calculate how far an NSE stock's latest closing price is below its
+    highest closing price over the last 1 year, in percentage.
+    Use NSE tickers ending in .NS, e.g. 'TCS.NS'."""
+    ticker = ticker.strip().upper()
+    if not ticker.endswith(".NS") and not ticker.endswith(".BO"):
+        ticker += ".NS"
+
+    try:
+        df = fetch_prices(ticker, "1y")
+    except Exception as e:
+        return {"error": f"Could not download prices for {ticker}: {e}"}
+
+    if df.empty:
+        return {"error": f"No price data for {ticker}. Check the ticker spelling."}
+
+    current_price = float(df["Close"].iloc[-1])
+    highest_price = float(df["Close"].max())
+
+    drawdown_pct = ((highest_price - current_price) / highest_price) * 100
+
+    return {
+        "ticker": ticker,
+        "current_price": round(current_price, 2),
+        "highest_price_1y": round(highest_price, 2),
+        "drawdown_pct": round(drawdown_pct, 2)
+    }
 
 
 if __name__ == "__main__":

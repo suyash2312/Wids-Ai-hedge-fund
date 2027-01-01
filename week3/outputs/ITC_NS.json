@@ -1,0 +1,65 @@
+{
+  "technical": {
+    "ticker": "ITC.NS",
+    "trend": "uptrend",
+    "momentum": "weak",
+    "signal": "neutral",
+    "key_numbers": [
+      "last_close = 297.25",
+      "sma_50 = 290.83",
+      "sma_200 = 284.46",
+      "rsi_14 = 49.59",
+      "macd = 0.742",
+      "macd_signal = 2.285",
+      "drawdown_pct = 14.32"
+    ],
+    "reasoning": "ITC.NS trades above both its 50\u2011day and 200\u2011day SMAs, confirming an uptrend, and a golden\u2011cross is present. However, the MACD (0.742) is below its signal line (2.285) and the RSI sits near 50, indicating weak short\u2011term momentum. The stock is also 14.32% below its 52\u2011week high, leaving modest upside potential."
+  },
+  "sentiment": {
+    "company": "ITC Limited",
+    "scored_headlines": [
+      {
+        "title": "ITC Hotels Posts Q1 Gains, Advances Expansion Strategy",
+        "score": 1,
+        "why": "Positive earnings and expansion for a core subsidiary boost outlook"
+      },
+      {
+        "title": "ITC shares rise over 1% to close at Rs 296.30",
+        "score": 2,
+        "why": "Direct share\u2011price increase signals market confidence"
+      },
+      {
+        "title": "Khaitan & Co. advises on sale of 11% promoter stake in Happiest Minds Technologies to ITC Infotech",
+        "score": 1,
+        "why": "Strategic investment expands ITC Infotech\u2019s portfolio, viewed positively"
+      },
+      {
+        "title": "A Rs 5 packet of ITC's Bingo! Tedhe Medhe allegedly contained a half\u2011inch metallic screw, prompting an OD",
+        "score": -2,
+        "why": "Product\u2011safety issue could hurt brand reputation and sales"
+      },
+      {
+        "title": "High Court of Karnataka Dismisses Revenue\u2019s Appeal in Service Tax Case on Residential Complex Construction for ITC Limited",
+        "score": 1,
+        "why": "Legal win reduces tax exposure, a positive for earnings"
+      },
+      {
+        "title": "ITC stock: Vahdam clarification clouds reported acquisition talks",
+        "score": -1,
+        "why": "Unclear acquisition rumors dampen speculative upside"
+      }
+    ],
+    "overall_score": 0.33,
+    "signal": "bullish",
+    "main_themes": [
+      "Hotel earnings and expansion",
+      "Share price movement",
+      "Strategic investments / stake acquisitions",
+      "Product safety and legal issues"
+    ],
+    "reasoning": "The week\u2019s news shows a modestly positive tilt. A share\u2011price rise (+2) and Q1 profit gains at ITC Hotels (+1) drive sentiment up, while a product\u2011safety scare (\u20112) and vague acquisition\u2011talk clarification (\u20111) pull it down. Legal win and a strategic stake purchase add small positives (+1 each). The net average (+0.33) suggests a mild bullish bias."
+  },
+  "sentiment_problems": [
+    "Headline not found in tool output (invented?): 'A Rs 5 packet of ITC's Bingo! Tedhe Medhe allegedly contained a half\u2011i'"
+  ]
+}

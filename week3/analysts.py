@@ -31,22 +31,27 @@ class TechnicalView(BaseModel):
     trend: Literal["uptrend", "sideways", "downtrend"]
     momentum: Literal["strong", "neutral", "weak"]
     signal: Literal["bullish", "neutral", "bearish"]
-    key_numbers: list[str] = Field(description="The exact indicator values the view is based on, e.g. 'RSI(14) = 62.4'")
+    key_numbers: list[str] = Field(
+        description="The exact indicator values the view is based on, e.g. 'RSI(14) = 62.4'")
     reasoning: str = Field(description="2 to 3 sentences")
 
 
 class HeadlineScore(BaseModel):
     title: str
-    score: int = Field(ge=-2, le=2, description="-2 very negative ... 0 neutral ... +2 very positive for the stock")
+    score: int = Field(
+        ge=-2, le=2, description="-2 very negative ... 0 neutral ... +2 very positive for the stock")
     why: str = Field(description="A few words")
 
 
 class SentimentView(BaseModel):
     company: str
-    scored_headlines: list[HeadlineScore] = Field(description="Every headline that is actually about this company")
-    overall_score: float = Field(ge=-2, le=2, description="Average of the scores above")
+    scored_headlines: list[HeadlineScore] = Field(
+        description="Every headline that is actually about this company")
+    overall_score: float = Field(
+        ge=-2, le=2, description="Average of the scores above")
     signal: Literal["bullish", "neutral", "bearish"]
-    main_themes: list[str] = Field(description="2 to 4 recurring topics in the news")
+    main_themes: list[str] = Field(
+        description="2 to 4 recurring topics in the news")
     reasoning: str = Field(description="2 to 3 sentences")
 
 
@@ -55,7 +60,7 @@ class SentimentView(BaseModel):
 TECH_SYSTEM = """You are a technical analyst for Indian equities.
 Call get_technical_snapshot for the ticker, then judge trend (price vs the 50 and 200-day averages),
 momentum (RSI: above 70 is overbought, below 30 is oversold; MACD above its signal line is positive),
-and give a signal. Use only the numbers the tool returned. If a value is missing, say so."""
+and give a signal.Use get_drawdown to check how far the stock is below its 1-year peak. Use only the numbers the tool returned. If a value is missing, say so."""
 
 SENT_SYSTEM = """You are a news-sentiment analyst for Indian equities.
 Call get_news_headlines with the company's full name and its NSE ticker. Then score every headline that is
@@ -70,11 +75,14 @@ def check_sentiment(view: SentimentView, trace: list) -> list[str]:
     blob = " ".join(str(step["result"]) for step in trace).lower()
     for h in view.scored_headlines:
         if h.title.lower()[:40] not in blob:
-            problems.append(f"Headline not found in tool output (invented?): '{h.title[:70]}'")
+            problems.append(
+                f"Headline not found in tool output (invented?): '{h.title[:70]}'")
     if view.scored_headlines:
-        avg = sum(h.score for h in view.scored_headlines) / len(view.scored_headlines)
+        avg = sum(h.score for h in view.scored_headlines) / \
+            len(view.scored_headlines)
         if abs(avg - view.overall_score) > 0.15:
-            problems.append(f"overall_score {view.overall_score} but the real average is {avg:.2f}")
+            problems.append(
+                f"overall_score {view.overall_score} but the real average is {avg:.2f}")
     return problems
 
 

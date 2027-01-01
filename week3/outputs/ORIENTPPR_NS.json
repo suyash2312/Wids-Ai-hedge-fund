@@ -1,0 +1,33 @@
+{
+  "technical": {
+    "ticker": "ORIENTPPR.NS",
+    "trend": "downtrend",
+    "momentum": "weak",
+    "signal": "bearish",
+    "key_numbers": [
+      "Last close = 12.73",
+      "SMA 50 = 14.36",
+      "SMA 200 = 16.56",
+      "RSI(14) = 27.84",
+      "MACD = -0.499",
+      "MACD signal = -0.472",
+      "Drawdown (1\u2011yr) = 45.55%"
+    ],
+    "reasoning": "The price is below both the 50\u2011day (14.36) and 200\u2011day (16.56) SMAs, indicating a clear downtrend. RSI is 27.84 (oversold) but MACD (-0.499) remains under its signal line (-0.472), showing negative momentum. With a 45.55% drawdown from the 52\u2011week high, the overall technical picture is bearish."
+  },
+  "sentiment": {
+    "company": "Orient Paper",
+    "scored_headlines": [
+      {
+        "title": "Orient Paper & Industries Share Price analysis near support",
+        "score": 0,
+        "why": "Technical support level only, no clear positive or negative catalyst"
+      }
+    ],
+    "overall_score": 0.0,
+    "signal": "neutral",
+    "main_themes": [],
+    "reasoning": "Only one headline directly mentions Orient Paper's share price, noting it is near a technical support level. This is neutral for the stock as it does not indicate a catalyst. Fewer than three relevant headlines were found, so the signal defaults to neutral."
+  },
+  "sentiment_problems": []
+}

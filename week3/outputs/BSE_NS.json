@@ -1,0 +1,47 @@
+{
+  "technical": {
+    "ticker": "BSE.NS",
+    "trend": "uptrend",
+    "momentum": "weak",
+    "signal": "neutral",
+    "key_numbers": [
+      "Last close = 4170.0",
+      "50\u2011day SMA = 3890.26",
+      "200\u2011day SMA = 3612.69",
+      "RSI(14) = 54.7",
+      "MACD = 76.68",
+      "MACD signal = 100.465",
+      "Drawdown from 1\u2011yr peak = 5.05%"
+    ],
+    "reasoning": "The price is above both the 50\u2011day and 200\u2011day moving averages and a golden\u2011cross is present, indicating an uptrend. However, the MACD is below its signal line and RSI is only neutral, giving the momentum a weak character, so the overall signal is neutral."
+  },
+  "sentiment": {
+    "company": "BSE Limited",
+    "scored_headlines": [
+      {
+        "title": "BSE shares rise as new fees kick in",
+        "score": 2,
+        "why": "Share price rose on announcement of new fees, indicating strong positive impact on stock."
+      },
+      {
+        "title": "BSE New Transaction Charges 2027: Revised rates from 1st January",
+        "score": 1,
+        "why": "Revised charges expected to improve revenue, modestly positive for the stock."
+      },
+      {
+        "title": "BSE grants partial waiver of \u20b986,000 fine to PMC Fincorp",
+        "score": 0,
+        "why": "Regulatory relief is minor and does not materially affect BSE's fundamentals."
+      }
+    ],
+    "overall_score": 1.0,
+    "signal": "bullish",
+    "main_themes": [
+      "new fee structure",
+      "revised transaction charges",
+      "regulatory waiver"
+    ],
+    "reasoning": "The market reacted positively to BSE's new fee regime, lifting the share price, while the revised transaction\u2011charge schedule is seen as a modest revenue boost. The partial fine waiver for PMC Fincorp is neutral for the exchange's outlook, resulting in an overall bullish sentiment."
+  },
+  "sentiment_problems": []
+}

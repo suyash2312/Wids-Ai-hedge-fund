@@ -1,0 +1,73 @@
+{
+  "technical": {
+    "ticker": "HDFCBANK.NS",
+    "trend": "uptrend",
+    "momentum": "weak",
+    "signal": "neutral",
+    "key_numbers": [
+      "Last close = 842.5",
+      "SMA 50 = 813.38",
+      "SMA 200 = 768.44",
+      "RSI(14) = 47.62",
+      "MACD = 5.809",
+      "MACD signal = 13.154",
+      "Drawdown (1\u2011yr) = 14.49%"
+    ],
+    "reasoning": "The price sits above both the 50\u2011day and 200\u2011day moving averages and a golden\u2011cross is present, indicating an uptrend. However, MACD is below its signal line and the drawdown of 14.5% from the 52\u2011week high shows weakening short\u2011term momentum, leading to a neutral overall signal."
+  },
+  "sentiment": {
+    "company": "HDFC Bank",
+    "scored_headlines": [
+      {
+        "title": "HDFC Bank shares slip on first trading session of 2027",
+        "score": -1,
+        "why": "Price decline on opening day signals short\u2011term weakness"
+      },
+      {
+        "title": "HDFC Bank shares trade lower on first trading day of 2027",
+        "score": -1,
+        "why": "Reinforces negative price momentum"
+      },
+      {
+        "title": "HDFC Bank slips Friday, underperforms market",
+        "score": -1,
+        "why": "Underperformance relative to broader market hurts sentiment"
+      },
+      {
+        "title": "HDFC Bank shares gain on year\u2019s last day",
+        "score": 1,
+        "why": "Positive price action offsets earlier declines"
+      },
+      {
+        "title": "HDFC Bank faces growth strategy reset, higher costs and provisioning pressure in Q3",
+        "score": -2,
+        "why": "Higher costs and provisioning pressure weigh heavily on earnings outlook"
+      },
+      {
+        "title": "Key facts: HDFC Bank US suit gets Dutch lead plaintiff; ICICI Securities lifts \u20b91,000 target",
+        "score": -1,
+        "why": "Legal suit adds uncertainty, negative impact"
+      },
+      {
+        "title": "HDFC Bank to HUL: Axis Direct\u2019s 9 stock picks for 2027, sees up to 54% upside",
+        "score": 2,
+        "why": "Analyst bullish call with high upside target boosts stock outlook"
+      },
+      {
+        "title": "HDFC Bank to Groww: Jefferies names 10 stock for 2027, sees Nifty at 29,500 by December",
+        "score": 2,
+        "why": "Strong analyst endorsement suggests strong future performance"
+      }
+    ],
+    "overall_score": -0.1,
+    "signal": "neutral",
+    "main_themes": [
+      "share price volatility",
+      "cost & provisioning pressure",
+      "legal suit",
+      "analyst upgrades"
+    ],
+    "reasoning": "The week\u2019s news is split between negative items (Q3 cost pressure, higher provisioning, a US lawsuit) and positive analyst coverage that flags upside potential. Share\u2011price headlines are mostly negative on the first trading day of 2027, but a gain on the last day of 2026 and two strong buy\u2011call pieces offset some of the downside, leaving the net sentiment essentially neutral."
+  },
+  "sentiment_problems": []
+}

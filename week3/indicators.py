@@ -37,7 +37,29 @@ def rsi(close: pd.Series, period: int = 14) -> pd.Series:
       6. When avg_loss is 0 (price only went up), RSI must be 100, not NaN or an error.
     Return a Series with the same index as `close`.
     """
-    raise NotImplementedError("Finish rsi in week3/indicators.py")
+    delta = close.diff()
+
+    gain = delta.clip(lower=0)
+    loss = -delta.clip(upper=0)
+
+    avg_gain = gain.ewm(
+        alpha=1 / period,
+        min_periods=period,
+        adjust=False
+    ).mean()
+
+    avg_loss = loss.ewm(
+        alpha=1 / period,
+        min_periods=period,
+        adjust=False
+    ).mean()
+
+    rs = avg_gain / avg_loss
+    result = 100 - (100 / (1 + rs))
+
+    result = result.mask(avg_loss == 0, 100)
+
+    return result
 
 
 def macd(close: pd.Series, fast: int = 12, slow: int = 26, signal: int = 9) -> pd.DataFrame:
@@ -49,7 +71,15 @@ def macd(close: pd.Series, fast: int = 12, slow: int = 26, signal: int = 9) -> p
       hist        = macd_line - signal_line
     Return a DataFrame with columns ["macd", "signal", "hist"] and the same index as `close`.
     """
-    raise NotImplementedError("Finish macd in week3/indicators.py")
+    macd_line = ema(close, fast) - ema(close, slow)
+    signal_line = macd_line.ewm(span=signal, adjust=False).mean()
+    hist = macd_line - signal_line
+
+    return pd.DataFrame({
+        "macd": macd_line,
+        "signal": signal_line,
+        "hist": hist
+    })
 
 
 def technical_snapshot(df: pd.DataFrame) -> dict:
@@ -74,7 +104,8 @@ def technical_snapshot(df: pd.DataFrame) -> dict:
     out["above_sma_50"] = last > out["sma_50"]
     if out["sma_200"] is not None:
         out["above_sma_200"] = last > out["sma_200"]
-        out["golden_cross"] = out["sma_50"] > out["sma_200"]  # 50-day above 200-day
+        # 50-day above 200-day
+        out["golden_cross"] = out["sma_50"] > out["sma_200"]
     bb = bollinger(close).iloc[-1]
     out["bollinger_position"] = (
         "above upper band" if last > bb["upper"] else "below lower band" if last < bb["lower"] else "inside bands"
@@ -89,5 +120,6 @@ def technical_snapshot(df: pd.DataFrame) -> dict:
         out["note"] = "RSI and MACD not implemented yet (week3/indicators.py)"
     if "Volume" in df:
         vol = df["Volume"]
-        out["volume_vs_20d_avg"] = round(float(vol.iloc[-1] / vol.tail(20).mean()), 2) if vol.tail(20).mean() else None
+        out["volume_vs_20d_avg"] = round(
+            float(vol.iloc[-1] / vol.tail(20).mean()), 2) if vol.tail(20).mean() else None
     return out
