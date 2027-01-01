@@ -26,7 +26,8 @@ class BM25Retriever:
 
     def __init__(self, chunks: list[dict]):
         if not chunks:
-            raise ValueError("No chunks to search. Did ingest.py run properly?")
+            raise ValueError(
+                "No chunks to search. Did ingest.py run properly?")
         self.chunks = chunks
         self.bm25 = BM25Okapi([tokenize(c["text"]) for c in chunks])
 
@@ -87,7 +88,10 @@ class DenseRetriever:
           2. Normalise every row to length 1 (divide by its L2 norm), so that a plain
              dot product = cosine similarity. Watch out for dividing by zero.
         """
-        raise NotImplementedError("Finish DenseRetriever.embed in week2/retriever.py")
+        vectors = np.array(list(self.model.embed(texts)))
+        norms = np.linalg.norm(vectors, axis=1, keepdims=True)
+        norms = np.maximum(norms, 1e-12)
+        return vectors / norms
 
     def search(self, query: str, k: int = 5) -> list[dict]:
         """TODO (Week 2): embed the query, score every chunk, return the top k.
@@ -96,7 +100,10 @@ class DenseRetriever:
         with an extra "score" key, best first.
         Hint: self.vectors @ query_vector gives one score per chunk.
         """
-        raise NotImplementedError("Finish DenseRetriever.search in week2/retriever.py")
+        query_vector = self.embed([query])[0]
+        scores = self.vectors @ query_vector
+        top = np.argsort(scores)[::-1][:k]
+        return [{**self.chunks[i], "score": float(scores[i])} for i in top]
 
 
 def reciprocal_rank_fusion(result_lists: list[list[dict]], k: int = 5, c: int = 60) -> list[dict]:
@@ -134,4 +141,5 @@ if __name__ == "__main__":
     query = sys.argv[2] if len(sys.argv) > 2 else "revenue growth"
     kind = sys.argv[3] if len(sys.argv) > 3 else "bm25"
     for r in get_retriever(ticker, kind).search(query, k=3):
-        print(f"\n--- page {r['page']} (score {r['score']:.3f}) ---\n{r['text'][:400]}")
+        print(
+            f"\n--- page {r['page']} (score {r['score']:.3f}) ---\n{r['text'][:400]}")

@@ -1,0 +1,67 @@
+{
+  "report": {
+    "ticker": "BSE",
+    "stance": "bullish",
+    "confidence": 0.9,
+    "strengths": [
+      {
+        "claim": "Standalone revenue from operations surged 71% YoY to `4,46,951\u202fLakh, the highest ever recorded.",
+        "page": 73
+      },
+      {
+        "claim": "Profit before tax more than doubled to `3,08,721\u202fLakh and profit after tax rose 110% to `2,33,416\u202fLakh, reflecting strong earnings growth.",
+        "page": 73
+      },
+      {
+        "claim": "Operating expense as a share of revenue fell from 55.2% to 39.5%, compressing the cost\u2011to\u2011income ratio and delivering ~1,300\u202fbps margin expansion.",
+        "page": 75
+      },
+      {
+        "claim": "Operating cash flow remained robust, with cash and cash equivalents increasing to `1,64,642\u202fLakh at year\u2011end, up from `1,52,416\u202fLakh.",
+        "page": 165
+      }
+    ],
+    "risks": [
+      {
+        "claim": "BSE faces heightened cybersecurity and data privacy risks, prompting a 24x7 next\u2011generation Security Operations Center and a formal Data Privacy Policy.",
+        "page": 111
+      },
+      {
+        "claim": "Foreign exchange earnings and outgo are material (`5,318\u202fLakh earnings vs `560\u202fLakh outgo), exposing the company to currency volatility.",
+        "page": 30
+      },
+      {
+        "claim": "The company continues to rely on debt markets; PPDI mobilised `5,58,827\u202fCrores in FY26, down from `6,25,331\u202fCrores, indicating ongoing debt dependence.",
+        "page": 56
+      }
+    ],
+    "summary": "BSE delivered a landmark FY26 with revenue up 71% and profits more than doubling, underpinned by strong operating leverage that cut expenses as a percentage of revenue. Cash generation is solid, and the firm is expanding its technology and membership platforms, supporting continued growth. However, the business is exposed to cybersecurity, foreign\u2011exchange volatility, and ongoing reliance on debt financing. Management\u2019s focus on technology investment and diversified services suggests a positive outlook, but risk mitigation remains critical."
+  },
+  "citation_problems": [],
+  "searches": [
+    {
+      "query": "revenue growth FY2023 BSE",
+      "ticker": "BSE"
+    },
+    {
+      "query": "balance sheet debt FY2025-26 BSE",
+      "ticker": "BSE"
+    },
+    {
+      "query": "cash flow operating cash flow FY2025-26 BSE",
+      "ticker": "BSE"
+    },
+    {
+      "query": "risk factors BSE annual report 2025-26",
+      "ticker": "BSE"
+    },
+    {
+      "query": "outlook FY2026 BSE management",
+      "ticker": "BSE"
+    },
+    {
+      "query": "future outlook BSE management FY2026",
+      "ticker": "BSE"
+    }
+  ]
+}
