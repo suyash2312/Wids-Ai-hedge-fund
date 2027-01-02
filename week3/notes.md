@@ -2,7 +2,7 @@
 
 ## 1. Results
 
-I tested both analysts on BSE, HDFC Bank and ITC.
+Tested both analysts on BSE, HDFC Bank and ITC.
 
 | Stock     | Technical Signal | Sentiment Signal |
 | --------- | ---------------- | ---------------- |
@@ -20,7 +20,7 @@ The checker flagged one ITC headline about a metallic screw allegedly found in a
 
 ## 3. Failure Case Testing
 
-I tested an invalid ticker, Orient Paper and Titan.
+Tested an invalid ticker, Orient Paper and Titan.
 
 - **Invalid ticker:** Both technical tools returned errors due to missing price data, but the analyst crashed instead of giving a proper response.
 - **Orient Paper:** Only one relevant news headline was found, so the sentiment signal was neutral. The technical signal was bearish.
