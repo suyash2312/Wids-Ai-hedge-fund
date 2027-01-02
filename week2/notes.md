@@ -25,7 +25,7 @@ The cash balance figures and cybersecurity information were correct too. However
 
 ## 4. Error I Found
 
-One thing I noticed was that the analyst misunderstood the debt-related information. It said BSE depends on debt because a large amount of debt was raised through its platform. But that amount refers to debt raised through BSE's platform, not money borrowed by BSE itself.
+One thing I noticed was that the analyst misunderstood the debt related information. It said BSE depends on debt because a large amount of debt was raised through its platform. But that amount refers to debt raised through BSE's platform, not money borrowed by BSE itself.
 
 ## 5. What Can Be Improved
 
