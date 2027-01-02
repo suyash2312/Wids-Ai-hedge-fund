@@ -12,7 +12,7 @@ I tested both analysts on BSE, HDFC Bank and ITC.
 
 Both analysts gave a neutral signal for HDFC Bank. For BSE and ITC, the technical signal was neutral while the sentiment signal was bullish.
 
-For a one-month view, I would give slightly more importance to technical analysis because it is based on recent price and volume data. News sentiment is also useful, but some headlines may not be directly related to stock performance.
+For a one month view, I would give slightly more importance to technical analysis because it is based on recent price and volume data. News sentiment is also useful, but some headlines may not be directly related to stock performance.
 
 ## 2. Checker Results
 
